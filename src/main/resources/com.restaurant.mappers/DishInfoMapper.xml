@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.restaurant.mappers.DishInfoMapper">
+
+	<!-- 根据 DishId 更新 -->
+	<update id="updateByDishId" parameterType="com.restaurant.entity.po.DishInfo">
+		update dish_info
+		<set>
+			<if test="bean.dishName != null">
+				dish_name= #{bean.dishName},
+			</if>
+			<if test="bean.price != null">
+				price= #{bean.price},
+			</if>
+			<if test="bean.dishImage != null">
+				dish_image= #{bean.dishImage},
+			</if>
+			<if test="bean.category != null">
+				category= #{bean.category},
+			</if>
+		</set>
+		where dish_id =#{dishId}
+	</update>
+
+
+	<delete id="deleteByDishIdBatch">
+		DELETE FROM dish_info
+		WHERE dish_id IN
+		<foreach collection="list" item="id" open="(" close=")" separator=",">
+			#{id}
+		</foreach>
+	</delete>
+	<select id="selectByDishId" resultType="com.restaurant.entity.po.DishInfo" parameterType="java.lang.String">
+		SELECT dish_id AS dishId,
+			   dish_name AS dishName,
+			   price AS price,
+			   dish_image AS dishImage,
+			   category AS category,
+			   status AS status
+		FROM dish_info
+		WHERE dish_id = #{dishId}
+	</select>
+	<select id="list" resultType="com.restaurant.entity.po.DishInfo">
+		SELECT dish_id AS dishId,
+			   dish_name AS dishName,
+			   price AS price,
+			   dish_image AS dishImage,
+			   category AS category,
+			   status AS status
+		FROM dish_info
+	</select>
+
+</mapper>

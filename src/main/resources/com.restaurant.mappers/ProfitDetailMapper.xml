@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.restaurant.mappers.ProfitDetailMapper">
+
+
+	<insert id="insertBatch" parameterType="com.restaurant.entity.po.DailyProfitDetail">
+		INSERT INTO daily_profit_detail(report_id, date, profit)
+		VALUES
+		<foreach collection="list" item="item" separator=",">
+			(#{item.reportId}, #{item.date}, #{item.profit})
+		</foreach>
+	</insert>
+	<select id="selectByReportId" resultType="com.restaurant.entity.vo.DailyProfitVO" parameterType="java.lang.String">
+		SELECT dpd.date AS date,
+			   dpd.profit AS profit
+		FROM daily_profit_detail dpd
+		WHERE dpd.report_id = #{reportId}
+		ORDER BY dpd.date
+	</select>
+</mapper>

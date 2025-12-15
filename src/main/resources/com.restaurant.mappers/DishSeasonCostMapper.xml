@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.restaurant.mappers.DishSeasonCostMapper">
+
+	<!-- 根据 DishIdAndSeason 更新 -->
+	<update id="updateByDishIdAndSeason">
+		update dish_season_cost
+		<set>
+			<if test="cost != null">
+				season_cost= #{cost},
+			</if>
+		</set>
+		where dish_id =#{dishId} and season =#{season}
+	</update>
+
+	<!-- 根据 DishIdAndSeason 删除 -->
+	<delete id="deleteByDishIdAndSeason">
+		delete from dish_season_cost where dish_id =#{dishId} and season =#{season}
+	</delete>
+
+	<delete id="deleteByDishIdBatch">
+		DELETE FROM dish_season_cost
+		WHERE dish_id IN
+		<foreach collection="list" item="id" open="(" close=")" separator=",">
+			#{id}
+		</foreach>
+	</delete>
+
+	<select id="selectByDishIdAndSeason" resultType="com.restaurant.entity.po.DishSeasonCost" parameterType="map">
+		SELECT dish_id AS dishId,
+			   season AS season,
+			   season_cost AS seasonCost
+		FROM dish_season_cost
+		WHERE dish_id = #{dishId}
+		  AND season = #{season}
+	</select>
+    <select id="countByDishId" resultType="java.lang.Integer">
+		SELECT COUNT(*) FROM dish_season_cost where dish_id = #{dishId}
+	</select>
+
+</mapper>

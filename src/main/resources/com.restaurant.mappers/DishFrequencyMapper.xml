@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.restaurant.mappers.DishFrequencyMapper">
+
+
+	<insert id="insertBatch" parameterType="java.util.List">
+		INSERT INTO dish_frequency_detail(report_id, dish_id, dish_name, dish_count)
+		VALUES
+		<foreach collection="list" item="item" separator=",">
+			(#{item.reportId}, #{item.dishId}, #{item.dishName}, #{item.dishCount})
+		</foreach>
+	</insert>
+	<select id="selectByReportId" resultType="com.restaurant.entity.vo.DishFrequencyVO" parameterType="java.lang.String">
+		SELECT dfd.dish_name AS dishName,
+			   dfd.dish_count AS dishCount
+		FROM dish_frequency_detail dfd
+		WHERE dfd.report_id = #{reportId}
+	</select>
+</mapper>

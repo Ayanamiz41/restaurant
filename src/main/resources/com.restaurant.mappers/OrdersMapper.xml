@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.restaurant.mappers.OrdersMapper">
+
+	<select id="getTodayMaxSerialNumber" resultType="java.lang.Integer" parameterType="map">
+		SELECT MAX(serial_number)
+		FROM orders
+		WHERE order_time &gt;= #{start}
+		  AND order_time &lt; #{end}
+		FOR UPDATE
+	</select>
+	<select id="findByTimeRange" resultType="com.restaurant.entity.po.Orders">
+		SELECT *
+		FROM orders
+		WHERE order_time &gt;= #{start}
+		  AND order_time &lt; #{end}
+		ORDER BY order_time DESC
+	</select>
+	<select id="selectByOrderId" resultType="com.restaurant.entity.po.Orders" parameterType="java.lang.String">
+		SELECT order_id AS orderId,
+			   serial_number AS serialNumber,
+			   table_number AS tableNumber,
+			   order_time AS orderTime,
+			   total_amount AS totalAmount,
+			   status AS status
+		FROM orders
+		WHERE order_id = #{orderId}
+	</select>
+	<select id="findCountByTimeRange" resultType="java.lang.Integer" parameterType="java.util.Date">
+		SELECT COUNT(*)
+		FROM orders
+		WHERE order_time &gt;= #{start}
+		  AND order_time &lt; #{end}
+	</select>
+	<select id="findByTimeRangePage" resultType="com.restaurant.entity.po.Orders" parameterType="map">
+		SELECT *
+		FROM orders
+		WHERE order_time &gt;= #{start}
+		  AND order_time &lt; #{end}
+		ORDER BY order_time DESC
+		LIMIT #{pageSize} OFFSET #{offset}
+	</select>
+
+
+</mapper>

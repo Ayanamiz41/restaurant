@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.restaurant.mappers.ReportMapper">
+	<!-- 根据 ReportId 更新 -->
+	<update id="updateByReportId" parameterType="com.restaurant.entity.po.Report">
+		update report
+		<set>
+			<if test="bean.reportId != null">
+				report_id= #{bean.reportId},
+			</if>
+			<if test="bean.reportType != null">
+				report_type= #{bean.reportType},
+			</if>
+			<if test="bean.generatedTime != null">
+				generated_time= #{bean.generatedTime},
+			</if>
+			<if test="bean.startTime != null">
+				start_time= #{bean.startTime},
+			</if>
+			<if test="bean.endTime != null">
+				end_time= #{bean.endTime},
+			</if>
+		</set>
+		where report_id =#{reportId}
+	</update>
+
+	<!-- 根据 ReportId 删除 -->
+	<delete id="deleteByReportId">
+		delete from report where report_id =#{reportId}
+	</delete>
+	<select id="list" resultType="com.restaurant.entity.po.Report">
+		SELECT report_id AS reportId,
+			   report_type AS reportType,
+			   generated_time AS generatedTime,
+			   start_time AS startTime,
+			   end_time AS endTime
+		FROM report
+	</select>
+
+</mapper>

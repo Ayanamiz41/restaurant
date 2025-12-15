@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.restaurant.mappers.MenuMapper">
+
+	<select id="listBySeason" resultType="com.restaurant.entity.vo.DishVO">
+		SELECT
+			di.dish_id AS dishId,
+			di.dish_name AS dishName,
+			di.price AS price,
+			di.dish_image AS dishImage,
+			di.category AS category
+		FROM dish_info di
+				 INNER JOIN dish_season_cost dsc
+							ON di.dish_id = dsc.dish_id
+		WHERE dsc.season = #{season}
+	</select>
+
+	<select id="RecommendBySeason" resultType="com.restaurant.entity.vo.DishVO">
+		SELECT
+			d.dish_id AS dishId,
+			d.dish_name AS dishName,
+			d.price AS price,
+			d.dish_image AS dishImage,
+			d.category AS category
+		FROM dish_info d
+				 JOIN dish_season_cost c
+					  ON d.dish_id = c.dish_id
+		WHERE
+			c.season = #{season} AND d.status = 1
+		ORDER BY
+			(d.price - c.season_cost) DESC
+		LIMIT 3;
+	</select>
+
+</mapper>

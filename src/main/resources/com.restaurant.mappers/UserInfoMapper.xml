@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.restaurant.mappers.UserInfoMapper">
+
+
+	<!-- 根据 UserId 更新 -->
+	<update id="updateByUserId" parameterType="com.restaurant.entity.po.UserInfo">
+		update user_info
+		<set>
+			<if test="bean.userId != null">
+				user_id= #{bean.userId},
+			</if>
+			<if test="bean.username != null">
+				username= #{bean.username},
+			</if>
+			<if test="bean.password != null">
+				password= #{bean.password},
+			</if>
+			<if test="bean.email != null">
+				email= #{bean.email},
+			</if>
+			<if test="bean.avatar != null">
+				avatar= #{bean.avatar},
+			</if>
+			<if test="bean.role != null">
+				role= #{bean.role},
+			</if>
+		</set>
+		where user_id =#{userId}
+	</update>
+
+
+</mapper>

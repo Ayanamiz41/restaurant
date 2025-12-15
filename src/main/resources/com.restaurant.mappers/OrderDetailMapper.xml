@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.restaurant.mappers.OrderDetailMapper">
+	<insert id="insertBatch" parameterType="com.restaurant.entity.po.OrderDetail">
+		INSERT INTO order_detail(order_id, dish_id,dish_name, quantity, price, cost)
+		VALUES
+		<foreach collection="list" item="item" separator=",">
+			(#{item.orderId}, #{item.dishId}, #{item.dishName},#{item.quantity}, #{item.price}, #{item.cost})
+		</foreach>
+	</insert>
+
+	<select id="getDetailListByOrderId"
+			resultType="com.restaurant.entity.vo.DetailVO">
+		SELECT
+			dish_id     AS dishId,
+			dish_name   AS dishName,
+			quantity    AS quantity,
+			price       AS price
+		FROM order_detail
+		WHERE order_id = #{orderId}
+
+	</select>
+	<select id="selectDishCountBetween"
+			resultType="com.restaurant.entity.dto.DishFrequencyDTO"
+			parameterType="map">
+		SELECT
+			od.dish_id   AS dishId,
+			MAX(od.dish_name) AS dishName,
+			SUM(od.quantity) AS dishCount
+		FROM order_detail od
+				 JOIN orders o ON od.order_id = o.order_id
+		WHERE o.order_time &gt;= #{startTime}
+		  AND o.order_time &lt;  #{endTime}
+		  AND o.status = 2
+		GROUP BY od.dish_id
+		ORDER BY dishCount DESC
+	</select>
+	<select id="selectDailyProfit" resultType="com.restaurant.entity.dto.DailyProfitDTO" parameterType="map">
+		SELECT
+		DATE(o.order_time) AS date,
+		SUM((od.price - od.cost) * od.quantity) AS profit
+		FROM orders o
+		JOIN order_detail od ON o.order_id = od.order_id
+		WHERE o.order_time &gt;= #{startTime}
+		AND o.order_time &lt;#{endTime}
+		AND o.status = 2
+		GROUP BY DATE(o.order_time)
+		ORDER BY date
+	</select>
+
+
+</mapper>
